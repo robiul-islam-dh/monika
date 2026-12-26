@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monika Hossain — C# / .NET Developer</title>
+    <meta
+      name="description"
+      content="Monika Hossain builds financial systems, reporting tools and web applications in C# and ASP.NET Core. Explore her projects and software engineering research."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090e13'/%3E%3Cpath d='M10 46V16L31 38L53 16V46' stroke='%2350f4ce' fill='none' stroke-width='7'/%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --mint: #55f3cc;
+        --line: #253037;
+        --sub: #aab7c2;
+        --bg: #080d11;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #f6fafc;
+        font:
+          16px/1.6 Arial,
+          Helvetica,
+          sans-serif;
+      }
+      a,
+      button {
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.22s;
+      }
+      button {
+        font: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--mint);
+        outline-offset: 5px;
+      }
+      .wrap {
+        width: min(1160px, 86%);
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid #ffffff12;
+        position: relative;
+        z-index: 2;
+        background: #080d11;
+      }
+      header .wrap,
+      nav,
+      .row,
+      .btn,
+      footer .wrap {
+        display: flex;
+        align-items: center;
+      }
+      header .wrap,
+      footer .wrap {
+        justify-content: space-between;
+        height: 82px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+      nav {
+        gap: 36px;
+        color: #bbc5ca;
+        font-size: 14px;
+      }
+      nav a:hover,
+      footer a:hover,
+      .papers a:hover {
+        color: var(--mint);
+      }
+      .btn {
+        display: inline-flex;
+        gap: 13px;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 600;
+        border: 1px solid #38464b;
+        padding: 12px 22px;
+        border-radius: 8px;
+        line-height: 22px;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      .primary {
+        background: var(--mint);
+        border-color: transparent;
+        color: #051713;
+      }
+      .primary:hover {
+        background: #92ffe4;
+        color: #071713;
+      }
+      header .btn {
+        color: var(--mint);
+        border-color: #55f3cc75;
+        font-size: 14px;
+        padding: 9px 17px;
+      }
+      header .btn:hover {
+        background: #55f3cc12;
+      }
+      svg {
+        flex: none;
+        vertical-align: middle;
+      }
+      #menu {
+        display: none;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse 41% 66% at 72% 51%,
+          #09313385,
+          transparent
+        );
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(#88e5eb0b 1px, transparent 1px),
+          linear-gradient(90deg, #88e5eb0b 1px, transparent 1px);
+        background-size: 58px 58px;
+        mask-image: linear-gradient(
+          90deg,
+          transparent 15%,
+          black 70%,
+          transparent
+        );
+      }
+      .hero .wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: clamp(610px, 48vw, 720px);
+      }
+      .intro {
+        position: relative;
+        z-index: 1;
+        width: 49%;
+        padding: 66px 0 78px;
+      }
+      .label,
+      .meta {
+        font:
+          12px/1.5 "Courier New",
+          monospace;
+        color: var(--mint);
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+        font-weight: bold;
+      }
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .label:before {
+        content: "";
+        width: 32px;
+        height: 2px;
+        background: currentColor;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(84px, 8.3vw, 116px);
+        letter-spacing: -0.075em;
+        line-height: 0.94;
+        margin: 25px 0 24px -5px;
+      }
+      em {
+        font-style: normal;
+        color: var(--mint);
+      }
+      p {
+        color: var(--sub);
+      }
+      .intro p {
+        max-width: 445px;
+        font-size: clamp(17px, 1.35vw, 20px);
+        line-height: 1.62;
+      }
+      .row {
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 32px;
+      }
+      .art {
+        position: absolute;
+        right: -5%;
+        width: 60%;
+        height: 100%;
+        top: 0;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #pause {
+        position: absolute;
+        right: 8.5%;
+        bottom: 8%;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid #89b9bb50;
+        color: #afcdcf;
+        display: grid;
+        place-items: center;
+      }
+      #pause:hover {
+        color: var(--mint);
+        border-color: currentColor;
+      }
+      #pause:before {
+        content: "";
+        width: 4px;
+        height: 10px;
+        border-inline: 2px solid;
+      }
+      #pause.still:before {
+        border: 6px solid transparent;
+        border-left: 9px solid;
+        height: 0;
+        width: 0;
+        transform: translateX(4px);
+      }
+      section.block {
+        padding: 74px 0 88px;
+        border-top: 1px solid var(--line);
+      }
+      #projects {
+        background: #0b1116;
+        padding-top: 56px;
+      }
+      h2 {
+        font-size: clamp(36px, 3.6vw, 52px);
+        line-height: 1.15;
+        letter-spacing: -0.055em;
+        margin: 12px 0 36px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .card {
+        border: 1px solid #29343a;
+        border-radius: 15px;
+        overflow: hidden;
+        background: #10181e;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: #55f3cc88;
+      }
+      .preview {
+        width: 100%;
+        overflow: hidden;
+        aspect-ratio: 1.76;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        background:
+          radial-gradient(ellipse at 50% 100%, var(--t), transparent 90%),
+          #101e23;
+        color: var(--t);
+      }
+      .preview svg {
+        width: 84%;
+        transform: translateY(5%);
+        transition: 0.4s;
+      }
+      .card:hover .preview svg {
+        transform: translateY(2%) scale(1.035);
+      }
+      .copy {
+        padding: 24px;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 12px;
+      }
+      h3 {
+        font-size: 23px;
+        letter-spacing: -0.04em;
+        line-height: 1.23;
+      }
+      .copy p {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+      .more {
+        margin-top: auto;
+        color: var(--mint);
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 34% 1fr;
+        gap: 6%;
+      }
+      .entry,
+      .paper {
+        border-bottom: 1px solid var(--line);
+        padding: 26px 0;
+      }
+      .entry:first-child,
+      .paper:first-child {
+        padding-top: 0;
+      }
+      .entry:last-child,
+      .paper:last-child {
+        border: 0;
+        padding-bottom: 0;
+      }
+      .entry h3,
+      .paper h3 {
+        margin: 9px 0;
+      }
+      .meta {
+        letter-spacing: 1px;
+        font-size: 11px;
+      }
+      .paper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+      }
+      .paper h3 {
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.4;
+        margin-bottom: 0;
+      }
+      .tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 20px 0 0;
+      }
+      .tags span {
+        border: 1px solid #334349;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 13px;
+        color: #c4d2da;
+      }
+      #contact {
+        background: radial-gradient(
+          ellipse at 10% 120%,
+          #123c3b,
+          transparent 68%
+        );
+        border-top: 1px solid var(--line);
+      }
+      #contact h2 {
+        margin-bottom: 16px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--sub);
+      }
+      dialog {
+        width: min(560px, 92%);
+        background: #101a21;
+        border: 1px solid #39494c;
+        border-radius: 18px;
+        color: inherit;
+        padding: 34px;
+      }
+      dialog::backdrop {
+        background: #020608cf;
+        backdrop-filter: blur(6px);
+      }
+      dialog button {
+        float: right;
+        color: var(--mint);
+        font-size: 28px;
+        line-height: 1;
+      }
+      dialog h2 {
+        font-size: 34px;
+        margin: 20px 0;
+      }
+      dialog p + p {
+        margin-top: 16px;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      @media (max-width: 960px) {
+        nav {
+          gap: 21px;
+        }
+        .hero .wrap {
+          min-height: 530px;
+        }
+        .cards {
+          gap: 12px;
+        }
+        .copy {
+          padding: 17px;
+        }
+        .split {
+          grid-template-columns: 30% 1fr;
+        }
+        .intro {
+          width: 52%;
+        }
+        .art {
+          right: -9%;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          width: 88%;
+        }
+        header .wrap {
+          height: 68px;
+        }
+        header .btn {
+          margin-left: auto;
+          font-size: 13px;
+          padding: 6px 12px;
+        }
+        #menu {
+          display: block;
+          margin-left: 18px;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: #0e181f;
+          padding: 22px 6%;
+          box-shadow: 0 16px 22px #0005;
+        }
+        nav.open {
+          display: grid;
+        }
+        .hero .wrap,
+        .split,
+        .cards {
+          display: block;
+        }
+        .intro {
+          width: 100%;
+          padding: 52px 0 0;
+        }
+        .intro p {
+          max-width: 490px;
+        }
+        h1 {
+          font-size: clamp(66px, 18vw, 90px);
+          margin: 20px 0 20px -3px;
+        }
+        .art {
+          position: relative;
+          width: 116%;
+          margin: -8px -8% 0;
+          height: min(96vw, 460px);
+          right: auto;
+        }
+        .hero {
+          background: radial-gradient(
+            ellipse 72% 34% at 50% 75%,
+            #093133a3,
+            transparent
+          );
+        }
+        .row {
+          gap: 10px;
+          margin-top: 24px;
+        }
+        .row .btn {
+          padding: 11px 16px;
+          font-size: 14px;
+          gap: 9px;
+        }
+        section.block,
+        #projects {
+          padding: 46px 0;
+        }
+        .card {
+          margin: 0 auto 22px;
+          width: 100%;
+        }
+        .copy {
+          padding: 23px;
+        }
+        h2 {
+          margin-bottom: 24px;
+        }
+        .label {
+          font-size: 11px;
+        }
+        dialog {
+          padding: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path
+            d="M5 19 19 5M5 5h14v14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </symbol>
+        <symbol id="git" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 0a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .1-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#top" aria-label="Monika Hossain home"
+          ><svg
+            width="58"
+            height="36"
+            viewBox="0 0 60 36"
+            fill="none"
+            stroke-width="5"
+          >
+            <path
+              d="M3 32V5L16 22 29 5V32"
+              stroke="#55f3cc"
+              stroke-linejoin="round"
+            />
+            <path d="M37 3V32M37 18H55M55 3V32" stroke="white" /></svg
+        ></a>
+        <nav id="nav">
+          <a href="#projects">Projects</a><a href="#experience">Experience</a
+          ><a href="#research">Research</a><a href="#about">About</a>
+        </nav>
+        <a href="#contact" class="btn"
+          >Let’s connect <svg width="16" height="16"><use href="#arrow" /></svg
+        ></a>
+        <button
+          id="menu"
+          aria-label="Toggle navigation"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <svg width="24" height="24">
+            <path
+              d="M1 6H23M1 12H23M1 18H23"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="intro">
+            <div class="label">C# / .NET Developer</div>
+            <h1>Monika<br />Hossain<em>.</em></h1>
+            <p>
+              I build backend systems and reporting tools that turn financial
+              data into daily news briefs, market summaries, and research
+              reports.
+            </p>
+            <div class="row">
+              <a class="btn primary" href="#projects"
+                >View projects
+                <svg width="18" height="18" style="transform: rotate(135deg)">
+                  <use href="#arrow" /></svg
+              ></a>
+              <a class="btn" href="https://github.com/monikahossain-GLA25"
+                ><svg width="19" height="19"><use href="#git" /></svg>GitHub</a
+              >
+            </div>
+          </div>
+          <div class="art">
+            <canvas aria-hidden="true"></canvas
+            ><button id="pause" aria-label="Pause animation"></button>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="projects">
+        <div class="wrap">
+          <div class="label">Portfolio</div>
+          <h2>Selected projects</h2>
+          <div class="cards"></div>
+        </div>
+      </section>
+      <section class="block" id="experience">
+        <div class="wrap split">
+          <div>
+            <div class="label">Career</div>
+            <h2>Experience</h2>
+          </div>
+          <div>
+            <article class="entry">
+              <div class="meta">Oct 2024 — Present</div>
+              <h3>Officer, Financial Content Management</h3>
+              <strong>LankaBangla Securities PLC</strong>
+              <p>
+                I maintain the Daily News Recap Portal and support Lankabd.com.
+                My work connects six types of financial data, from market
+                valuations and exchange rates to corporate events and IPOs.
+              </p>
+            </article>
+            <article class="entry">
+              <div class="meta">Aug 2023 — Sep 2024</div>
+              <h3>Officer, IT Department</h3>
+              <strong>LankaBangla Securities PLC</strong>
+              <p>
+                I built the backend for the Research Report Portal and worked
+                with the frontend team on integration. I also documented
+                requirements, mapped database tables, and prepared prototypes.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="research">
+        <div class="wrap split">
+          <div>
+            <div class="label">Publications</div>
+            <h2>Research</h2>
+            <p>
+              I’ve co-authored five conference papers on software engineering
+              and machine learning. Three are available on IEEE Xplore.
+            </p>
+            <br />
+          </div>
+          <div class="papers"></div>
+        </div>
+      </section>
+      <section class="block" id="about">
+        <div class="wrap split">
+          <div>
+            <div class="label">Background</div>
+            <h2>About me</h2>
+          </div>
+          <div>
+            <p>
+              I’m a .NET developer based in Dhaka, Bangladesh. I enjoy working
+              on the details that make financial reports easier to produce, from
+              how a query retrieves the right records to where a long table
+              breaks across pages.
+            </p>
+            <article class="entry">
+              <div class="meta">Education</div>
+              <h3>M.Sc. in Computer Science · In progress</h3>
+              <p>
+                Software Engineering, American International
+                University-Bangladesh
+              </p>
+              <br />
+              <h3>B.Sc. in Computer Science and Engineering</h3>
+              <p>East West University · 2022</p>
+            </article>
+            <article class="entry">
+              <h3>Tools &amp; technologies</h3>
+              <div class="tags">
+                <span>C#</span><span>ASP.NET Core MVC</span><span>Web API</span
+                ><span>SQL Server</span><span>ADO.NET</span><span>EF Core</span
+                ><span>Razor</span><span>JavaScript</span><span>Playwright</span
+                ><span>Python</span><span>Git</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="contact">
+        <div class="wrap">
+          <div class="label">Contact</div>
+          <h2>Let’s connect<em>.</em></h2>
+          <p>
+            Have a .NET role in mind or want to discuss a research project?
+            Message me on LinkedIn.
+          </p>
+          <div class="row">
+            <a
+              class="btn primary"
+              href="https://www.linkedin.com/in/monika-hossain19550a24a/"
+              >LinkedIn
+              <svg width="17" height="17"><use href="#arrow" /></svg></a
+            ><a class="btn" href="https://github.com/monikahossain-GLA25"
+              >GitHub <svg width="17" height="17"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">© Monika Hossain<a href="#top">Back to top ↑</a></div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button aria-label="Close details">×</button>
+      <div id="details"></div>
+    </dialog>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const arrow = '<svg width="18" height="18"><use href="#arrow"/></svg>';
+      const projects = [
+        [
+          "Daily News Recap",
+          "Financial reporting · 2025–2026",
+          "#27c8ac",
+          "A single workflow for editing financial news, reviewing market data, and exporting a daily report.",
+          "Editors choose a date, select stories, and revise the copy alongside market tables. They can review the complete report before exporting it.",
+          "I connected SQL Server stored procedures to a C# service layer. Playwright renders the preview in Chromium to produce a paginated PDF with source links. LibreOffice creates an editable Word version.",
+          ["C#", ".NET 8", "SQL Server", "Playwright", "LibreOffice"],
+        ],
+        [
+          "DockWorkspace",
+          "R&D prototype · In development",
+          "#7277ef",
+          "A configurable financial dashboard with movable panels, grouped tabs, and saved layouts.",
+          "The prototype lets users group tabs, resize charts, change themes, and restore a workspace after leaving the page. It uses sample data while I explore how people might arrange financial tools.",
+          "I’m building reusable panels with Dockview and Razor, and bundling JavaScript modules with esbuild.",
+          ["Dockview", "JavaScript", "ASP.NET Core MVC", "Razor", "esbuild"],
+        ],
+        [
+          "Research Report Portal",
+          "Document management · 2023–2024",
+          "#398ddf",
+          "An internal portal for uploading research documents and managing reports in one place.",
+          "Research staff needed a way to upload reports and manage the document collection. I built the C# backend and integrated it with SQL Server and the portal interface.",
+          "I also prepared use cases, requirements documents, and database diagrams to show how the administrative workflows fit together.",
+          ["ASP.NET", "C#", "SQL Server", "HTML", "CSS"],
+        ],
+      ];
+      // Illustrative interfaces with synthetic data.
+      function preview(i) {
+        const rect = (x, y, w, h, c = "#263441") =>
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`;
+        const repeat = (n, f) =>
+          Array.from({ length: n }, (_, k) => f(k)).join("");
+        const chart =
+          '<path d="M0 78L15 62 25 67 42 36 54 50 68 46 80 55 93 34 105 40 118 18 127 25 146 6" stroke="currentColor" fill="none" stroke-width="2.5"/>';
+        return `<svg aria-hidden="true" viewBox="0 0 320 189">${rect(0, 0, 320, 200, "#0a111b")}${repeat(3, (k) => rect(12 + k * 9, 10, 5, 5, k ? "#525e6b" : "currentColor"))}${rect(55, 10, 82, 5)}${rect(270, 9, 36, 8, "currentColor")}${rect(0, 24, 320, 1)}
+ ${
+   i === 0
+     ? rect(14, 39, 106, 10, "#d7e2ec") +
+       rect(14, 59, 77, 4) +
+       repeat(
+         4,
+         (k) =>
+           rect(14, 79 + k * 28, 11, 11, "currentColor") +
+           rect(32, 79 + k * 28, 99 - (k % 2) * 20, 5, "#8998ac") +
+           rect(32, 89 + k * 28, 75, 3),
+       ) +
+       rect(152, 36, 154, 160, "#e2ecee") +
+       rect(165, 49, 73, 7, "#253748") +
+       rect(165, 64, 128, 2, "#139a91") +
+       repeat(9, (k) =>
+         rect(165, 76 + k * 12, k % 3 === 2 ? 78 : 126, 4, "#9caeb9"),
+       )
+     : i === 1
+       ? repeat(4, (k) =>
+           rect(
+             10 + 151 * (k % 2),
+             35 + 91 * Math.floor(k / 2),
+             145,
+             85,
+             "#161f31",
+           ),
+         ) +
+         '<g transform="translate(17 40) scale(.89)">' +
+         chart +
+         "</g>" +
+         repeat(11, (k) =>
+           rect(
+             171 + 11 * k,
+             106 - ((k * 17) % 57),
+             7,
+             6 + ((k * 17) % 57),
+             k % 3 ? "currentColor" : "#6adacc",
+           ),
+         ) +
+         repeat(
+           5,
+           (k) =>
+             rect(21, 137 + 12 * k, 88, 4) +
+             rect(116, 137 + 12 * k, 27, 4, "currentColor"),
+         ) +
+         '<g transform="translate(170 125) scale(.9)">' +
+         chart +
+         "</g>"
+       : rect(9, 35, 70, 160, "#142234") +
+         repeat(6, (k) =>
+           rect(17, 49 + 19 * k, 52, 6, k ? "#33465d" : "currentColor"),
+         ) +
+         rect(92, 42, 88, 9, "#d1d9e4") +
+         rect(251, 39, 53, 16, "currentColor") +
+         repeat(
+           5,
+           (k) =>
+             rect(93, 70 + k * 26, 14, 17, "currentColor") +
+             rect(115, 73 + k * 26, 95 - (k % 2) * 16, 5, "#a5b6c7") +
+             rect(115, 82 + k * 26, 63, 3) +
+             rect(252, 75 + k * 26, 49, 6),
+         )
+ }</svg>`;
+      }
+      const modal = $("dialog");
+      projects.forEach(([name, kind, color, summary, body, work, stack], i) => {
+        const button = document.createElement("button");
+        button.className = "card";
+        button.innerHTML = `<span class="preview" style="--t:${color}">${preview(i)}</span><span class="copy"><span role="heading" aria-level="3" style="font-size:23px;letter-spacing:-.04em;font-weight:bold">${name}</span><span style="color:var(--sub);font-size:15px;margin-bottom:10px">${summary}</span><span class="more">Project details ${arrow}</span></span>`;
+        button.onclick = () => {
+          $("#details").innerHTML =
+            `<div class="meta">${kind}</div><h2 id="title">${name}</h2><p>${body}</p><p>${work}</p><div class="tags">${stack.map((t) => "<span>" + t + "</span>").join("")}</div>`;
+          modal.showModal();
+        };
+        $(".cards").append(button);
+      });
+      $("dialog button").onclick = () => modal.close();
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.close();
+      };
+      [
+        [
+          "Architecture Quality Prediction Using QMOOD Metrics and Machine Learning Models: CatBoost vs TabNet",
+          11601315,
+        ],
+        [
+          "Operationalizing LLM Safety in Requirements Engineering: Writing and Validating Testable Safety Requirements",
+          11601904,
+        ],
+        [
+          "Cross-Project Bug Severity Prediction Using TF-IDF and Classical Machine Learning Models",
+          11601792,
+        ],
+        [
+          "Explainable NLP-Based Framework for Early Prediction of Requirement Volatility and Scope Creep in Software Projects",
+          0,
+          "ICCA",
+        ],
+        [
+          "A Lightweight Hybrid Fusion Approach for Fake News Detection Using Textual and Structural Features",
+          0,
+          "COMPAS",
+        ],
+      ].forEach(([title, id, venue]) => {
+        const item = document.createElement(id ? "a" : "article");
+        if (id) item.href = "https://ieeexplore.ieee.org/document/" + id + "/";
+        item.className = "paper";
+        item.innerHTML = `<div><div class="meta">${id ? "FET 2026 · IEEE Xplore" : venue + " 2026 · Presented"}</div><h3>${title}</h3></div>${id ? arrow : ""}`;
+        $(".papers").append(item);
+      });
+      function menu(open) {
+        $("nav").classList.toggle("open", open);
+        $("#menu").setAttribute("aria-expanded", open);
+      }
+      $("#menu").onclick = () => menu(!$("nav").classList.contains("open"));
+      $("nav").onclick = () => menu(false);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") menu(false);
+      });
+
+      // Sample a trefoil tube, then rotate its point cloud in depth.
+      const canvas = $("canvas"),
+        ctx = canvas.getContext("2d"),
+        pause = $("#pause");
+      const { sin, cos, PI } = Math,
+        points = [],
+        stars = [];
+      for (let i = 0; i < 480; i++) {
+        const a = (i * 2 * PI) / 480,
+          x = sin(a) + 2 * sin(2 * a),
+          y = cos(a) - 2 * cos(2 * a),
+          z = -sin(3 * a);
+        const dx = cos(a) + 4 * cos(2 * a),
+          dy = -sin(a) + 4 * sin(2 * a),
+          dz = -3 * cos(3 * a);
+        const l = Math.hypot(dx, dy),
+          d = Math.hypot(l, dz);
+        for (let j = 0; j < 62; j++) {
+          const b = (j * 2 * PI) / 62 + a * 2,
+            u = 0.82 * cos(b),
+            v = 0.82 * sin(b);
+          points.push([
+            x - (u * dy) / l - (v * dx * dz) / l / d,
+            y + (u * dx) / l - (v * dy * dz) / l / d,
+            z + (v * l) / d,
+            j % 6 === 0,
+          ]);
+        }
+      }
+      for (let i = 0; i < 240; i++)
+        stars.push([Math.random() - 0.5, Math.random() - 0.5, Math.random()]);
+      let w,
+        h,
+        t = 0,
+        tilt = 0,
+        target = 0,
+        last = 0,
+        playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function draw() {
+        ctx.clearRect(-w / 2, -h / 2, w, h);
+        const size = Math.min(w, h),
+          scale = size * 0.126,
+          angle = 0.32 + 0.14 * sin(t) + tilt;
+        ctx.fillStyle = "#69f7eb";
+        for (const [x, y, s] of stars) {
+          ctx.globalAlpha = s * 0.62;
+          ctx.fillRect(
+            x * w * 0.94,
+            y * h * 0.85 + 6 * sin(t * 3 + s * 50),
+            s * 2,
+            s * 2,
+          );
+        }
+        const c = cos(angle),
+          s = sin(angle),
+          pitch = 0.48 + 0.32 * sin(t * 0.84),
+          p = cos(pitch),
+          q = sin(pitch);
+        ctx.globalCompositeOperation = "lighter";
+        const dot = size / 430;
+        for (const [x, y, z, ridge] of points) {
+          const y2 = p * y - q * z,
+            depth = q * y + p * z;
+          const X = (c * x - s * y2) * scale,
+            Y = (s * x + c * y2 + 0.18) * scale;
+          const f = Math.max(0.08, (depth + 2.5) / 5);
+          ctx.fillStyle =
+            depth < -0.2 ? "#108dbd" : depth < 0.7 ? "#10e4dc" : "#55ffce";
+          ctx.globalAlpha = Math.min(
+            1,
+            0.12 + f * f * 0.98 + (ridge ? 0.17 : 0),
+          );
+          const radius = dot * (0.76 + f * 0.68 + (ridge ? 0.35 : 0));
+          ctx.fillRect(X, Y, radius, radius);
+        }
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+      }
+      function resize() {
+        const ratio = Math.min(devicePixelRatio, 2);
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = w * ratio;
+        canvas.height = h * ratio;
+        ctx.setTransform(
+          ratio,
+          0,
+          0,
+          ratio,
+          canvas.width / 2,
+          canvas.height / 2,
+        );
+        draw();
+      }
+      let visible = true,
+        request;
+      function frame(now) {
+        if (!playing || document.hidden || !visible) return;
+        if (now - last > 35) {
+          t += Math.min(60, now - last) * 0.00045;
+          last = now;
+          tilt += (target - tilt) * 0.09;
+          draw();
+        }
+        request = requestAnimationFrame(frame);
+      }
+      function sync() {
+        cancelAnimationFrame(request);
+        pause.classList.toggle("still", !playing);
+        pause.setAttribute(
+          "aria-label",
+          playing ? "Pause animation" : "Play animation",
+        );
+        if (playing) request = requestAnimationFrame(frame);
+      }
+      pause.onclick = () => {
+        playing = !playing;
+        sync();
+      };
+      canvas.onpointermove = (e) => (target = (e.offsetX / w - 0.5) * 0.6);
+      canvas.onpointerleave = () => (target = 0);
+      new ResizeObserver(resize).observe(canvas);
+      document.addEventListener("visibilitychange", sync);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(canvas);
+      resize();
+      sync();
+    </script>
+  </body>
+</html>
