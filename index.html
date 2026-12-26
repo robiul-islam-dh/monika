@@ -547,6 +547,14 @@
           transition: none !important;
         }
       }
+      #education h4 {
+        margin: 22px 0 4px;
+        font-size: 19px;
+        line-height: 1.35;
+        letter-spacing: -0.025em;
+      }
+      #education em { font-size: 15px; white-space: nowrap; }
+      #qualifications { letter-spacing: 1px; font-size: 13px; }
     </style>
   </head>
   <body id="top">
@@ -700,16 +708,16 @@
               how a query retrieves the right records to where a long table
               breaks across pages.
             </p>
-            <article class="entry">
-              <div class="meta">Education</div>
-              <h3>M.Sc. in Computer Science · In progress</h3>
-              <p>
-                Software Engineering, American International
-                University-Bangladesh
-              </p>
-              <br />
-              <h3>B.Sc. in Computer Science and Engineering</h3>
-              <p>East West University · 2022</p>
+            <article class="entry" id="education" aria-labelledby="qualifications">
+              <h3 id="qualifications" class="meta">Educational qualifications</h3>
+              <h4>M.Sc. in Computer Science (Software Engineering) <em>· In progress</em></h4>
+              <p>American International University-Bangladesh (AIUB)</p>
+              <h4>B.Sc. in Computer Science and Engineering</h4>
+              <p>East West University</p>
+              <h4>Higher Secondary Certificate (HSC) · Science</h4>
+              <p>Dhaka City College</p>
+              <h4>Secondary School Certificate (SSC) · Science</h4>
+              <p>Motijheel Model High School and College</p>
             </article>
             <article class="entry">
               <h3>Tools &amp; technologies</h3>
